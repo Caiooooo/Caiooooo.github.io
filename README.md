@@ -1,13 +1,13 @@
-# 寻声 · Buttonwood 的数字工作室
+# 寻声 · Buttonwood 的个人站点
 
-一个使用 Node.js + 原生前端的个人站点，包含博客、工具集、足迹地图、音视频通话与互动工作室。
+一个使用 Node.js + 原生前端的个人站点，包含博客、工具集、足迹地图与音视频通话。
 
 - 音视频通话
 - JupyterLab 跳转
 - 网站推荐（设计灵感）
 - `blog/*.md` 自动渲染 + 代码高亮
 - 足迹地图
-- 互动「数字工作室」场景
+- Roxy 开场动画与星空首页背景
 
 上线网址：<https://buttonwood.cn>
 
@@ -19,8 +19,6 @@
 .
 ├── index.html              # 首页：星空沉浸页（默认入口，含 Roxy 开场动画）
 ├── home-mobile.html        # 旧移动端入口（自动跳转到首页）
-├── room.html               # 数字工作室（可点击探索的插画房间，桌面子项目）
-├── world.html              # 数字工作室（移动端场景）
 ├── training.html           # 健身计划页
 ├── tools.html              # 工具集合入口
 ├── projects.html           # 个人项目
@@ -39,14 +37,12 @@
 │   ├── style.css           # 通用样式 + 字体声明
 │   ├── font.css            # 侧边栏图标类
 │   ├── neo.css             # 新版侧边栏样式
-│   ├── room.css            # 数字工作室场景样式
 │   ├── training.css        # 健身页样式
 │   ├── codestyle.css       # 代码块样式
 │   ├── opening.css         # 开场动画外壳样式（iframe 承载 / 跳过 / 背景化）
 │   └── vendor/             # 第三方样式（github-markdown 主题）
 │
 ├── js/
-│   ├── room.js             # 工作室交互面板
 │   ├── training.js         # 健身页逻辑
 │   ├── neo.js / reg.js / router.js
 │   ├── blog.js             # 博客列表与 markdown 渲染
@@ -61,7 +57,6 @@
 │   ├── bg/                 # 背景图（首页底纹 / 登录页 / 视频封面）
 │   ├── tech/               # 技术栈图标（rust、python、java、android、jupyter）
 │   ├── photos/             # 个人照片
-│   ├── illustration/       # 场景插画（china-studio-map.svg）
 │   ├── icon/               # 侧边栏图标、表单输入图标、webicon/ 网站图标
 │   ├── userAvatar/         # 用户头像（按用户名动态加载）
 │   ├── video/              # 视频与动图

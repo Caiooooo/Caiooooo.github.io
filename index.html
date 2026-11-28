@@ -386,31 +386,13 @@
             .about-grid, .projects-grid { grid-template-columns: 1fr; }
             .stats-row { gap: 24px; }
         }
-        /* ---- Floating dock: room shortcut + menu, one calm glass cluster ---- */
+        /* ---- Floating dock: menu ---- */
         .mobile-dock {
             position: fixed; z-index: 500;
             top: max(64px, env(safe-area-inset-top) + 54px);
             right: max(14px, env(safe-area-inset-right));
             display: flex; align-items: center; gap: 9px;
         }
-        .dock-room {
-            display: inline-flex; align-items: center; gap: 7px;
-            height: 40px; padding: 0 15px 0 13px; border-radius: 999px;
-            border: 1px solid rgba(255,255,255,.16);
-            background: rgba(10,13,26,.5);
-            -webkit-backdrop-filter: blur(16px) saturate(150%);
-            backdrop-filter: blur(16px) saturate(150%);
-            box-shadow: 0 8px 24px rgba(0,0,0,.3);
-            color: rgba(255,255,255,.82); font-size: 12px;
-            letter-spacing: .05em; text-decoration: none;
-            -webkit-tap-highlight-color: transparent;
-            transition: border-color .25s, background .25s, color .25s, opacity .2s, transform .25s;
-        }
-        .mobile-dock.open .dock-room { opacity: 0; transform: translateX(10px); pointer-events: none; }
-        .dock-room .dock-spark { color: var(--cyan); font-size: 10px; line-height: 1; }
-        .dock-room i { font-style: normal; font-size: 10px; color: rgba(255,255,255,.42); transition: transform .25s, color .25s; }
-        .dock-room:hover, .dock-room:focus-visible { color: #fff; border-color: rgba(0,229,255,.4); background: rgba(14,18,34,.75); }
-        .dock-room:hover i { transform: translate(2px,-2px); color: var(--cyan); }
         .mobile-dock .menu-button {
             display: none;
             position: relative; inset: auto; transform: none;
@@ -452,11 +434,8 @@
         <!-- 主内容区域 -->
         <div class="right-box" style="background:transparent !important;">
 
-            <!-- 移动端浮动控制：数字工作室入口 + 菜单 -->
+            <!-- 移动端浮动控制：菜单 -->
             <div class="mobile-dock">
-                <a class="dock-room" href="room.html" aria-label="进入数字工作室">
-                    <span class="dock-spark">✦</span><span>数字工作室</span><i>↗</i>
-                </a>
                 <button class="menu-button" id="menu-button" type="button" aria-label="打开菜单" aria-controls="left-box" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
