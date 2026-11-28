@@ -37,6 +37,17 @@
             color: white;
             z-index: 1000;
         }
+
+        /* Roxy 环境背景 */
+        .error-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: url("img/opening/roxy-ambient.webp") 62% 42% / cover no-repeat;
+            opacity: 0.3;
+            pointer-events: none;
+        }
         
         .error-code {
             font-size: 8rem;

@@ -1,0 +1,113 @@
+% !TEX program = xelatex
+
+\documentclass{resume}
+\usepackage{graphicx}
+\usepackage{tabu}
+\usepackage{multirow}
+\usepackage{progressbar}
+\usepackage{zh_CN-Adobefonts_external} % Simplified Chinese Support using external fonts (./fonts/zh_CN-Adobe/)
+%\usepackage{zh_CN-Adobefonts_internal} % Simplified Chinese Support using system fonts
+%\usepackage{linespacing_fix}
+
+
+\begin{document}
+\pagenumbering{gobble} % suppress displaying page number
+
+{
+% change Large font here
+\Large{
+  \begin{tabu}{ c l r }
+   \multirow{5}{1in}{\includegraphics[width=0.88in]{pic}} & \textsc{吴嘉桐} & {}\textsc{~} \\
+    & \email{buttonwood233@gmail.com} & \centering\textsc{终端\hspace{2pt}}~\textsc{windows web android linux} \\
+    & \phone{13509663771} & \centering\textsc{语言\hspace{16pt}}~\textsc{rust c/c++ java python sql} \\
+    & \globe[blog:buttonwood.cn]{https://buttonwood.cn} & \centering\textsc{框架}\hspace{42pt}~\textsc{HFT Kafka FFmpeg MT5} \\
+    & \github[github.com/Caiooooo]{https://github.com/Caiooooo} & \centering\textsc{其他\quad\hspace{46pt}}~\textsc{git docker makefile}
+  \end{tabu}
+}
+
+}
+
+\section{\faGraduationCap\  教育背景}
+\datedsubsection{\textbf{华南师范大学}\quad{软件工程}\quad\textit{本科} }{2022年9月 -- 2026年6月}
+% \datedsubsection{}{}
+\section{\faUsers\ 实习经历}
+
+\datedsubsection{\textbf{高频交易系统开发 - 云梦量化}}{2024年 8月 -- 2025年 6月}
+\begin{itemize}
+  \item 主要职责是负责公司Rust高频交易系统开发与优化，实现低延迟交易执行与市场数据获取。
+  \item 该系统使用Rust编写引擎核心，Pyo3+Rust用于与Python策略交互，使用Tokio+Websocket+Https，对进程/协程调度，网络调度进行深度优化，能达到<0.2ms系统延迟和<1.3ms网络延迟。
+  \item 设计开发Kafka+Influxdb主从架构的时序数据库，百万TPS，用于监控40+交易所所有币种价差。
+\end{itemize}
+
+\datedsubsection{\textbf{dex套利策略研究员 - 游码 Unicode Digital}}{2025年 6月 -- 2025年 12月}
+\begin{itemize}
+  \item 主要职责是开发C++跨所套利策略，从0实现各交易所间价差和资费软套利。
+  \item 使用MQL5实现infra+策略，利用费率、专线、服务器等优势实现交易所间的价差和资金费套利，接入了多个dex包括Hyperliquid、Lighter、Predict、Polymarket等等。
+  \item 实盘预计容量1000wu+，币种为中大币，杠杆10x，年化15\%。
+\end{itemize}
+
+\datedsubsection{\textbf{策略研究员 - 壹起投资（Remote）}}{2025年 12月 -- 2026年 8月}
+\begin{itemize}
+  \item 主要职责是拉取tardis、hyblock数据并进行开发包括因子、套利、CTA趋势等各种策略。
+  \item 接入Gate crossex、LTP等各个交易渠道，完成资费策略和交易引擎的开发。
+  \item 实盘因子策略日均交易量40wu+，币种为小币，套利策略年化50\%+，币种为小币。
+\end{itemize}
+% \datedsubsection{}{}
+\section{\faCogs\ 项目经历}
+
+\datedsubsection{\textbf{高频交易回测引擎}\textit{\quad Rust, Python, ZeroMQ，Tokio, ClickHouse}}{2024年 8月}
+\begin{itemize}
+  \item 设计开发了专为加密货币量化交易策略的高性能回测引擎，提供模拟真实做市商交易的环境。
+  \item 实现包括L3级订单蒲、多种订单执行模型（多种订单类型和时效策略）和交易费用的精确模拟。
+  \item 集成ClickHouse、ZeroMQ、Pyo3和共享内存实现高效进程间通信，优化性能和最小化延迟。
+\end{itemize}
+
+\datedsubsection{\textbf{Cex高频交易引擎}\textit{\quad Rust, Monoio, FastWebsocket, Criterion}}{2025年 2月}
+\begin{itemize}
+  \item 基于公司原有构造"多线程+锁"，重新设计并开发了基于"单线程+协程"架构的高频交易引擎，进行了编译优化以及部署调优与服务器部署调优。
+  \item 使用Monoio作为协程运行时，利用io-uring以及thread-per-core的高效异步IO，实现无锁单线程设计，实现毫秒级延迟的交易执行。
+  \item 达到<1.5ms网络延迟和<0.1ms系统延迟，开发了若干配套策略。
+\end{itemize}
+\datedsubsection{\textbf{Dex 高频交易引擎}\textit{\quad MQL5, C++}}{2025年 10月}
+\begin{itemize}
+  \item 完成dex的签名，nonce处理， 提币， 链上转账， 等功能的实现， 采用MQL5交易引擎。
+  \item 利用交易所动态库， 使用函数式编程完成交易引擎开发， 并开发配套EA， 完成价差/资费套利。
+\end{itemize}
+
+
+
+% \section{\faCogs\ Skills}
+% \begin{itemize}[parsep=0.5ex]
+%   \item Programming Languages: C == Python > C++ > Java
+%   \item Platform: Linux
+%   \item Development: Web, xxx
+% \end{itemize}
+
+% \section{\faHeartO\ Honors and Awards}
+% \datedline{\textit{\nth{1} Prize}, Award on xxx }{Jun. 2013}
+% \datedline{Other awards}{2015}
+
+% \section{\faHeartO\ 获奖情况\&\&其他项目}
+% \datedline{\textit{H奖},美国大学生数学建模竞赛，网球势能算法模型}{2024年 4月}
+% \datedline{\textit{二等奖},亚太地区大学生数学建模竞赛,智能苹果检测与分析模型}{2024年 1月}
+% \datedline{\textit{银奖},"挑战杯"华南师范大学学生创业计划竞赛,多地形双轮无人车精准派送服务项目}{2023年 12月}
+% \datedline{\textit{创业项目},理化生实验智能评分系统}{2023年 12月}
+% \datedline{\textit{铜奖},互联网+，基于神经网络的乳腺超声图像智能分析与诊断}{2023年 11月}
+% \datedline{\textit{铜奖},全国大学生算法设计与编程挑战赛}{2023年 10月}
+% \datedline{\textit{软件著作权},基于文本的线稿着色系统}{2023年 4月}
+
+\section{\faInfo\ 其他}
+% increase linespacing [parsep=0.5ex]
+\begin{itemize}[parsep=0.5ex]
+  % \item \datedline{个人博客: \href{http://buttonwood.cn}{\textit{buttonwood.cn}}   }{}
+  \item \datedline{语言: 英语 - 六级 534}{}
+%   \datedline{\textit{H奖},美国大学生数学建模竞赛，网球势能算法模型}{2024年 4月}
+% \datedline{\textit{二等奖},亚太地区大学生数学建模竞赛,智能苹果检测与分析模型}{2024年 1月}
+% \datedline{\textit{银奖},"挑战杯"华南师范大学学生创业计划竞赛,多地形双轮无人车精准派送服务项目}{2023年 12月}
+\end{itemize}
+
+%% Reference
+%\newpage
+%\bibliographystyle{IEEETran}
+%\bibliography{mycite}
+\end{document}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨所套利 · 资金费率与价差 | Buttonwood 的量化项目</title>
+    <meta name="description" content="跨所资金费率与价差套利系统：MQL5 + C++ 多交易所执行引擎，对接 Hyperliquid、Lighter、Polymarket 等 DEX 与 Gate crossex、LTP 等渠道。实盘累计 +1.71%、年化 15.10%、夏普 6.15、最大回撤 0.38%。">
+    <meta name="keywords" content="套利,资金费率套利,跨所套利,DEX 套利,MQL5,C++,Hyperliquid,Polymarket,量化交易,Buttonwood">
+    <link rel="canonical" href="https://buttonwood.cn/arbitrage.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://buttonwood.cn/arbitrage.html">
+    <meta property="og:title" content="跨所套利 · 资金费率与价差 | Buttonwood">
+    <meta property="og:description" content="MQL5 + C++ 多交易所执行引擎，现货对冲捕获永续资金费率。实盘累计 +1.71%，年化 15.10%，夏普 6.15。">
+    <meta property="og:image" content="https://buttonwood.cn/img/photos/pnl-curve.png">
+    <link rel="shortcut icon" href="img/brand/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/font.css">
+    <style>
+        .arb-wrap {
+            max-width: 980px; margin: 0 auto; padding: 8px 30px 70px;
+            position: relative; z-index: 2;
+        }
+        .arb-back { margin: 0 0 18px; }
+        .arb-metrics {
+            display: grid; gap: 12px; margin: 0 0 26px;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        }
+        .arb-metric {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 15px 17px;
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        }
+        .arb-metric span {
+            display: block; font-size: 10px; letter-spacing: 1.6px;
+            text-transform: uppercase; color: var(--text-dim);
+        }
+        .arb-metric b {
+            display: block; margin-top: 7px; font-size: 23px; font-weight: 800;
+            color: #fff; letter-spacing: -0.02em;
+        }
+        .arb-metric b.up { color: #3ddc97; }
+        .arb-metric b.down { color: #ff6b6b; }
+        .arb-metric small { display: block; margin-top: 4px; font-size: 10px; color: var(--text-faint); letter-spacing: 0.5px; }
+        .arb-figure {
+            margin: 0 0 10px; border-radius: 16px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.09); background: #05050c;
+            box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+        }
+        .arb-figure img { display: block; width: 100%; height: auto; }
+        .arb-caption {
+            margin: 0 0 36px; text-align: center;
+            font-size: 11px; line-height: 1.7; color: var(--text-faint);
+        }
+        .arb-section { margin: 0 0 34px; }
+        .arb-section h2 {
+            display: flex; align-items: center; gap: 10px;
+            margin: 0 0 14px; font-size: 17px; font-weight: 700; color: #fff;
+        }
+        .arb-section h2 i {
+            font-style: normal; font-size: 12px; color: var(--cyan);
+            border: 1px solid rgba(0,229,255,0.35); border-radius: 6px;
+            padding: 2px 7px; letter-spacing: 1px;
+        }
+        .arb-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+        .arb-list li {
+            position: relative; padding-left: 20px;
+            font-size: 13.5px; line-height: 1.85; color: var(--text-dim);
+        }
+        .arb-list li::before {
+            content: ''; position: absolute; left: 2px; top: 11px;
+            width: 5px; height: 5px; border-radius: 50%;
+            background: var(--cyan); box-shadow: 0 0 10px rgba(0,229,255,0.5);
+        }
+        .arb-list b { color: #fff; font-weight: 600; }
+        .arb-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+        .arb-tags span {
+            font-size: 11px; padding: 5px 11px; border-radius: 20px;
+            color: var(--text-dim); border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+        }
+        .arb-note {
+            margin: 26px 0 0; padding: 14px 16px; border-radius: 12px;
+            font-size: 11px; line-height: 1.8; color: var(--text-faint);
+            background: rgba(255,255,255,0.02);
+            border-left: 2px solid rgba(0,229,255,0.4);
+        }
+        @media (max-width: 768px) {
+            .arb-wrap { padding: 4px 18px 60px; }
+            .arb-metric b { font-size: 20px; }
+            .arb-section h2 { font-size: 15px; }
+        }
+    </style>
+</head>
+<body class="neo">
+    <div class="neo-container">
+        <div class="neo-sidebar" id="neo-sidebar"></div>
+        <div class="neo-overlay" id="neo-overlay"></div>
+        <div class="neo-menu-btn" id="neo-menu-btn"><span></span><span></span><span></span></div>
+
+        <div class="neo-main">
+            <div class="neo-page-header">
+                <div class="section-label neo-reveal">✦ Arbitrage</div>
+                <h1 class="neo-reveal neo-reveal-d1">跨所套利 · 资金费率</h1>
+                <p class="neo-reveal neo-reveal-d2">MQL5 + C++ 多交易所执行引擎 · 现货对冲捕获永续费率</p>
+                <div class="neo-section-line neo-reveal neo-reveal-d2"></div>
+            </div>
+
+            <div class="arb-wrap">
+                <a href="projects.html" class="neo-back-btn arb-back neo-reveal">← 返回项目列表</a>
+
+                <div class="arb-metrics neo-reveal neo-reveal-d1">
+                    <div class="arb-metric"><span>Total Return</span><b class="up">+1.71%</b></div>
+                    <div class="arb-metric"><span>Ann. Return</span><b class="up">+15.10%</b></div>
+                    <div class="arb-metric"><span>Sharpe</span><b class="up">6.15</b></div>
+                    <div class="arb-metric"><span>Max Drawdown</span><b class="down">-0.38%</b></div>
+                    <div class="arb-metric"><span>Cumulative PnL</span><b class="up">+$424.76</b></div>
+                    <div class="arb-metric"><span>Balance</span><b>$8,951</b><small>Initial $8,800</small></div>
+                </div>
+
+                <figure class="arb-figure neo-reveal neo-reveal-d2">
+                    <img src="img/photos/pnl-curve.png" width="1177" height="313" alt="跨所套利策略 90 天实盘权益曲线">
+                </figure>
+                <p class="arb-caption neo-reveal neo-reveal-d2">
+                    90 天实盘权益曲线（Equity Curve）· 初始 $8,800 → 余额 $8,951，曲线呈日内阶梯式抬升，对应资金费结算与价差回归的双向落袋
+                </p>
+
+                <section class="arb-section neo-reveal neo-reveal-d3">
+                    <h2><i>01</i> 策略逻辑</h2>
+                    <ul class="arb-list">
+                        <li><b>资金费率套利</b>：永续合约资金费率与现货基差出现偏离时，在现货与合约两侧同步建仓并做方向对冲，赚取资金费结算收益，价格风险由对冲腿抵消。</li>
+                        <li><b>跨所价差套利</b>：同一标的在不同交易所 / DEX 之间的报价、深度与滑点存在差异，以低延迟双向撮合捕捉价差回归。</li>
+                        <li><b>资费软套利</b>：叠加各平台资金费结算周期、借贷利率、手续费与返佣差异，构造低风险的多腿收益组合。</li>
+                    </ul>
+                </section>
+
+                <section class="arb-section neo-reveal neo-reveal-d3">
+                    <h2><i>02</i> 工程实现</h2>
+                    <ul class="arb-list">
+                        <li><b>交易引擎</b>：MQL5 编写引擎主体，通过交易所动态库调用 C++ 模块，以函数式风格组织「信号 → 风控 → 下单 → 回报」链路，配套 EA 完成价差 / 资费套利。</li>
+                        <li><b>DEX 接入</b>：自行实现请求签名、nonce 管理、提币与链上转账，接入 Hyperliquid、Lighter、Predict、Polymarket 等场所。</li>
+                        <li><b>CEX 与数据侧</b>：对接 Gate crossex、LTP 等交易渠道；策略研究使用 tardis、hyblock 的盘口与因子数据完成信号回测。</li>
+                        <li><b>执行细节</b>：下单前校验双边敞口与保证金率，异常行情触发自动撤单与降杠杆，避免单腿裸露。</li>
+                    </ul>
+                </section>
+
+                <section class="arb-section neo-reveal neo-reveal-d4">
+                    <h2><i>03</i> 实盘与容量</h2>
+                    <ul class="arb-list">
+                        <li><b>DEX 跨所组合</b>：币种以中大币为主，杠杆 10x，实盘预估容量 1000 万 U 以上，年化约 15%。</li>
+                        <li><b>小币套利组合</b>：因子 + 套利混合运行，日均交易量 40 万 U 以上，套利策略年化 50%+。</li>
+                        <li><b>稳定性</b>：实盘累计收益 +1.71%、年化 15.10%、夏普 6.15，最大回撤仅 0.38%，收益曲线主要由费率与价差的高频小额收益累积而成。</li>
+                    </ul>
+                </section>
+
+                <div class="arb-tags neo-reveal neo-reveal-d4">
+                    <span>C++</span><span>MQL5</span><span>Python</span>
+                    <span>Hyperliquid</span><span>Lighter</span><span>Polymarket</span>
+                    <span>Gate crossex</span><span>LTP</span><span>tardis</span><span>hyblock</span>
+                </div>
+
+                <p class="arb-note">
+                    说明：本页数据来自个人实盘验证账户，仅用于记录策略与工程实现，不构成任何投资建议。历史收益不代表未来表现。
+                </p>
+            </div>
+
+            <div class="neo-footer"><p>© 2026 Buttonwood · More on <a href="https://github.com/Caiooooo" style="color:var(--cyan)">GitHub</a></p></div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="css/neo.css">
+    <script src="js/neo.js"></script>
+    <script>
+    // Load sidebar
+    fetch('partials/neo-leftbox.html').then(r => r.text()).then(d => {
+        document.getElementById('neo-sidebar').innerHTML = d;
+        const items = document.querySelectorAll('.neo-nav li[data-page]');
+        items.forEach(li => { if (li.dataset.page === 'projects') li.classList.add('active'); });
+    });
+    </script>
+</body>
+</html>

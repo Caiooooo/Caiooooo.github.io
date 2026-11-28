@@ -599,3 +599,38 @@ a {
         border-color: #000 !important;
     }
 }
+
+
+/* ===== Roxy 环境背景（全站统一底图，位于内容之下） ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../img/opening/roxy-ambient.webp") 62% 30% / cover no-repeat;
+  opacity: 0.34;
+  filter: blur(6px) saturate(1.1);
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 62% 38%, #000 34%, rgba(0, 0, 0, 0.5) 68%, transparent 94%);
+  mask-image: radial-gradient(ellipse 88% 92% at 62% 38%, #000 34%, rgba(0, 0, 0, 0.5) 68%, transparent 94%);
+  animation: bw-ambient-drift 34s ease-in-out infinite alternate;
+}
+
+/* 浅色纸张底（工具子页 body#home）：更淡，避免盖住正文 */
+body#home::before {
+  opacity: 0.16;
+}
+
+/* 首页已有 opening.js 的 Roxy 背景，避免双重叠加 */
+html.has-opening-ambient body::before {
+  content: none;
+}
+
+@keyframes bw-ambient-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.5%, 1.2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; transform: scale(1.06); }
+}

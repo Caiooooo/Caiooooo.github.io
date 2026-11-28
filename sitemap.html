@@ -14,14 +14,31 @@
             line-height: 1.6;
             margin: 0;
             padding: 20px;
+            min-height: 100vh;
             background-color: #f8f8ff;
+        }
+        /* Roxy 环境背景（浅色页：淡） */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: url("img/opening/roxy-ambient.webp") 62% 30% / cover no-repeat;
+            opacity: 0.18;
+            filter: blur(6px) saturate(1.1);
+            -webkit-mask-image: radial-gradient(ellipse 88% 92% at 62% 38%, #000 34%, rgba(0, 0, 0, 0.5) 68%, transparent 94%);
+            mask-image: radial-gradient(ellipse 88% 92% at 62% 38%, #000 34%, rgba(0, 0, 0, 0.5) 68%, transparent 94%);
         }
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            background: white;
+            background: rgba(255, 255, 255, 0.86);
+            -webkit-backdrop-filter: blur(14px) saturate(1.05);
+            backdrop-filter: blur(14px) saturate(1.05);
             padding: 30px;
             border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
             box-shadow: 0 0 20px rgba(0,0,0,0.1);
         }
         h1 {

@@ -24,6 +24,14 @@
     <priority>0.8</priority>
   </url>
   
+  <!-- 项目详情：跨所套利 -->
+  <url>
+    <loc>https://buttonwood.cn/arbitrage.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
   <!-- 足迹地图 -->
   <url>
     <loc>https://buttonwood.cn/photoIdea.html</loc>

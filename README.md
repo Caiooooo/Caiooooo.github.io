@@ -22,6 +22,7 @@
 ├── training.html           # 健身计划页
 ├── tools.html              # 工具集合入口
 ├── projects.html           # 个人项目
+├── arbitrage.html          # 项目详情：跨所资金费率 / 价差套利（含实盘权益曲线）
 ├── designIdea.html         # 设计灵感
 ├── photoIdea.html          # 足迹地图
 ├── createIdea.html         # 个人博客（渲染 blog/*.md）
@@ -56,7 +57,7 @@
 │   ├── brand/              # logo.png、默认头像 bw.jpg
 │   ├── bg/                 # 背景图（首页底纹 / 登录页 / 视频封面）
 │   ├── tech/               # 技术栈图标（rust、python、java、android、jupyter）
-│   ├── photos/             # 个人照片
+│   ├── photos/             # 个人照片、项目截图（如 pnl.png / pnl-curve.png 实盘曲线）
 │   ├── icon/               # 侧边栏图标、表单输入图标、webicon/ 网站图标
 │   ├── userAvatar/         # 用户头像（按用户名动态加载）
 │   ├── video/              # 视频与动图
