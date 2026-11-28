@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2034">
+  <meta name="description" content="Buttonwood 的数字工作室——一个可以点击探索的插画房间：人物、电脑、书籍、中国足迹地图与桌边的小秘密。">
+  <title>数字工作室 · Buttonwood</title>
+  <link rel="icon" href="img/brand/logo.png">
+  <link rel="canonical" href="https://buttonwood.cn/room.html">
+  <link rel="stylesheet" href="css/room.css">
+  <script src="js/room.js" defer></script>
+</head>
+<body>
+  <aside class="studio-sidebar" id="studio-sidebar" aria-label="网站侧边栏">
+    <a class="sidebar-brand" href="index.html"><span class="brand-symbol">b.</span><span><strong>寻 声</strong><small>BUTTONWOOD</small></span></a>
+    <p class="sidebar-section">EXPLORE / 探索</p>
+    <nav class="sidebar-nav" aria-label="主导航">
+      <a href="index.html"><span>01</span> 首页 <i>↗</i></a>
+      <a href="designIdea.html"><span>02</span> 设计灵感 <i>↗</i></a>
+      <a href="projects.html"><span>03</span> 个人项目 <i>↗</i></a>
+      <a href="photoIdea.html"><span>04</span> 足迹地图 <i>↗</i></a>
+      <a href="createIdea.html"><span>05</span> 个人博客 <i>↗</i></a>
+      <a href="tools.html"><span>06</span> 实用工具 <i>↗</i></a>
+      <a href="buttonwood.html"><span>07</span> 关于 / 联系 <i>↗</i></a>
+      <a href="room.html" aria-current="page"><span>08</span> 数字工作室 <i>↗</i></a>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot"></span> 保持好奇，继续创造。<small>Code, notes & little discoveries.</small></div>
+    <a class="sidebar-profile" href="buttonwood.html"><img src="img/brand/bw.jpg" alt="Buttonwood 头像"><span>Buttonwood<small>量化 · 开发 · 生活</small></span><i>↗</i></a>
+  </aside>
+  <button class="nav-scrim" id="nav-scrim" aria-label="关闭导航" tabindex="-1" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="nav-toggle" id="nav-toggle" aria-label="打开导航" aria-controls="studio-sidebar" aria-expanded="false"><span></span><span></span><span></span></button>
+      <span class="topbar-title">A SMALL CORNER OF THE INTERNET</span>
+      <a href="mailto:hi@buttonwood.cn"><span class="status-dot"></span> SAY HELLO ↗</a>
+    </header>
+    <main class="studio-main">
+      <div class="page-meta"><h1><span>01 / THE ROOM</span> 我的数字工作室</h1><span class="page-status"><span class="status-dot"></span> 欢迎来坐坐</span></div>
+      <p class="swipe-note">← 左右滑动，探索整个房间 →</p>
+      <section class="scene-frame" aria-label="互动工作室">
+        <svg class="studio-illustration" viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-labelledby="scene-title scene-desc" role="group">
+  <title id="scene-title">Buttonwood 的插画工作室</title>
+  <desc id="scene-desc">探索人物、电脑、书籍和小物件。右上方中国地图可直接打开足迹地图页。</desc>
+  <defs>
+    <pattern id="map-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#8e95c0"/></pattern>
+    <clipPath id="avatar-crop"><rect x="145" y="137" width="82" height="79" rx="1"/></clipPath>
+    <linearGradient id="laptop-metal" x2="0" y2="1"><stop stop-color="#f5f4ff"/><stop offset="1" stop-color="#dbd9ed"/></linearGradient>
+    <linearGradient id="wall-wash" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fdf9f7"/><stop offset=".55" stop-color="#f8f0f5"/><stop offset="1" stop-color="#eee2ee"/></linearGradient>
+    <radialGradient id="wall-glow" cx=".62" cy=".28" r=".72"><stop stop-color="#fff6e8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6e8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".46" r=".82"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".09"/></radialGradient>
+    <linearGradient id="desk-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7e2ec"/><stop offset="1" stop-color="#e8c3d6"/></linearGradient>
+    <linearGradient id="desk-front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7c4d4"/><stop offset="1" stop-color="#d2a8bc"/></linearGradient>
+    <filter id="shadow-sm" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="shadow-lg" x="-60%" y="-70%" width="220%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <!-- Wall: a warm wash and a soft light source stop the room from reading flat. -->
+  <rect width="1000" height="550" fill="url(#wall-wash)"/>
+  <rect width="1000" height="550" fill="url(#wall-glow)"/>
+  <!-- The wall: portrait, a research board, and the China map. -->
+  <g stroke="#303047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Desk drawn first so every prop can drop a soft contact shadow onto it. -->
+    <path d="M118 420h769l-14 29H132Z" fill="url(#desk-top)" stroke="none"/>
+    <path d="M118 420h769l-14 29H132Z" fill="none"/>
+    <path d="M132 449h741v7H132Z" fill="url(#desk-front)" stroke="none"/>
+    <path d="M125 427h754" stroke="#fff7fa" stroke-width="2"/>
+    <g fill="#8a6b8b" opacity=".15" filter="url(#shadow-sm)" stroke="none">
+      <ellipse cx="186" cy="252" rx="52" ry="4"/>
+      <ellipse cx="380" cy="257" rx="112" ry="4"/>
+      <ellipse cx="754" cy="266" rx="118" ry="5"/>
+      <ellipse cx="253" cy="413" rx="56" ry="4"/>
+      <ellipse cx="339" cy="411" rx="16" ry="2.6"/>
+      <ellipse cx="398" cy="411" rx="20" ry="3"/>
+      <ellipse cx="518" cy="417" rx="62" ry="4.4"/>
+      <ellipse cx="678" cy="411" rx="34" ry="4"/>
+      <ellipse cx="160" cy="411" rx="30" ry="2.8"/>
+      <ellipse cx="792" cy="413" rx="18" ry="2.6"/>
+      <ellipse cx="851" cy="416" rx="24" ry="2.6"/>
+    </g>
+    <g class="hotspot" data-panel="about" tabindex="0" role="button" aria-label="打开个人介绍">
+      <title>关于 Buttonwood</title><rect x="134" y="127" width="104" height="122" rx="3" fill="#f1d2df"/>
+      <rect x="143" y="135" width="86" height="83" fill="#fef9f7"/>
+      <image href="img/brand/bw.jpg" x="145" y="137" width="82" height="79" clip-path="url(#avatar-crop)"/>
+      <text x="146" y="237" class="svg-small" stroke="none">HELLO, I'M BW</text><circle cx="223" cy="233" r="3" fill="#9baee1" stroke="none"/>
+    </g>
+    <a class="hotspot" href="projects.html" aria-label="浏览全部项目"><title>我的项目与实验</title>
+      <rect x="267" y="114" width="226" height="140" rx="3" fill="#fffdf9"/>
+      <text x="281" y="133" class="svg-small" stroke="none">IDEAS INTO CODE</text>
+      <rect x="346" y="136" width="128" height="79" rx="4" fill="#303047"/>
+      <rect x="353" y="144" width="114" height="62" rx="1" fill="#f9f6f9" stroke="none"/>
+      <path d="M409 216v13m-26 0h51" stroke-width="5"/>
+      <g stroke="none"><path d="M360 195v-33h8v33m6 0v-24h8v24m6 0v-17h8v17" fill="#d895b1"/><path d="M416 195v-15h8v15m6 0v-29h8v29m6 0v-40h8v40" fill="#93a9da"/></g>
+      <path d="M404 150v49" stroke="#dfdce6" stroke-width="1"/>
+      <rect x="281" y="209" width="47" height="24" rx="9" fill="#c1b2e6" transform="rotate(-12 305 220)"/>
+      <path d="m292 219 5-4m11 8 6-6" stroke="#fff9fb"/>
+    </a>
+    <a class="hotspot map-hotspot" href="photoIdea.html" aria-label="打开中国足迹地图"><title>中国足迹 · 点击进入地图</title>
+      <rect x="637" y="113" width="235" height="151" rx="6" fill="#242940"/>
+      <image href="img/illustration/china-studio-map.svg" x="648" y="121" width="211" height="132"/>
+      <text x="650" y="132" class="svg-map-label" stroke="none">CHINA · FOOTPRINTS</text>
+      <path d="m850 247 8-8m-8 0h8v8" stroke="#bfc0e4" stroke-width="1.5"/>
+    </a>
+    <!-- An original hoodie-wearing maker, with a laptop in front. -->
+    <g class="hotspot character" data-panel="about" tabindex="0" role="button" aria-label="认识工作室的主人"><title>认识 Buttonwood</title>
+      <path d="M451 402q-5-85 28-107l38-10 36 11q36 27 37 106" fill="#8995c7"/>
+      <path d="m478 298 38 47 37-47-24-10h-26Z" fill="#f6f3fb"/>
+      <path d="M503 273v25q14 13 27 0v-25" fill="#efd0b4"/>
+      <path d="M468 250q-13-32 1-57 12-27 45-27 35-2 47 26 13 25 0 58" fill="#2d304b"/>
+      <ellipse cx="472" cy="250" rx="8" ry="12" fill="#f3d9c1"/>
+      <ellipse cx="559" cy="250" rx="8" ry="12" fill="#f3d9c1"/>
+      <path d="M476 230q5-25 38-26 30 1 41 26v29q-3 36-39 38-37-2-40-38Z" fill="#f3d9c1"/>
+      <path d="M473 232q20-8 31-31 11 17 53 25-1-42-43-44-40 3-41 50Z" fill="#2d304b"/>
+      <g fill="none" stroke-width="1.8"><circle cx="496" cy="246" r="13"/><circle cx="537" cy="246" r="13"/><path d="M509 245h15m-45-3-6-2m77 2 7-2"/></g>
+      <g class="character-eyes" stroke="none" fill="#303047"><ellipse cx="497" cy="247" rx="3" ry="5"/><ellipse cx="536" cy="247" rx="3" ry="5"/></g>
+      <path d="m516 252-2 9h5m-17 12q14 12 28-1" fill="none" stroke-width="1.8"/>
+      <path d="M483 261h8m45 0h8" stroke="#dda7ab" stroke-width="4"/>
+      <path d="m494 315 4 32m41-32-3 32" stroke="#f7f3fa" stroke-width="2"/>
+    </g>
+    <!-- Table companions. -->
+    <a class="hotspot" href="createIdea.html" aria-label="阅读博客"><title>书架 · 个人博客</title>
+      <rect x="200" y="394" width="107" height="17" rx="2" fill="#98bce4"/>
+      <rect x="209" y="376" width="96" height="17" rx="2" fill="#b4a0da"/>
+      <rect x="204" y="358" width="96" height="17" rx="3" fill="#efcfdd"/>
+      <path d="M211 367h78m-69 17h75m-83 18h80" stroke="#fff8fc" stroke-width="2"/>
+      <path d="m199 345 51-20 55 20-55 18Z" fill="#303047"/>
+      <path d="M303 346v23" stroke="#303047"/><circle cx="303" cy="372" r="3" fill="#b3a0d8"/>
+    </a>
+    <g class="hotspot" data-panel="egg-book" tabindex="0" role="button" aria-label="观察小烧瓶"><title>一小瓶好奇心</title>
+      <path d="M330 363v17l-13 27q-1 4 4 4h36q5 0 3-5l-13-26v-17" fill="#f8f8ff"/>
+      <path d="M325 394h28l8 14q0 3-5 3h-35q-5 0-3-4Z" fill="#beb0e5" stroke="none"/>
+      <path d="M327 362h23"/><circle cx="335" cy="394" r="3" fill="#fff" stroke="none"/><circle cx="345" cy="403" r="2" fill="#fff" stroke="none"/>
+    </g>
+    <g class="hotspot" data-panel="egg-cup" tabindex="0" role="button" aria-label="拿起咖啡杯"><title>休息一下</title>
+      <path d="M378 377h39l-4 33h-30Z" fill="#fffdf4"/><path d="M416 382h7q14 13-9 19" fill="none"/>
+      <ellipse cx="397" cy="377" rx="19" ry="4" fill="#e2d5c8"/><path d="m391 385 11 17m-1-17-10 17" stroke="#98a99b"/>
+      <g class="steam" fill="none" stroke="#b5a6b8" stroke-width="1.5"><path d="M390 363q7-7 0-15m13 15q7-7 0-15"/></g>
+    </g>
+    <!-- Desk lamp glow spilling out of the laptop screen. -->
+    <ellipse cx="517" cy="392" rx="118" ry="72" fill="#bfe6f2" opacity=".26" filter="url(#shadow-lg)" stroke="none"/>
+    <g class="hotspot" data-panel="projects" tabindex="0" role="button" aria-label="打开精选项目"><title>电脑 · 精选项目</title>
+      <path d="M458 352h117l-5 61H464Z" fill="url(#laptop-metal)"/>
+      <path d="M452 413h130l7 7H445Z" fill="#b5b4ce"/>
+      <rect x="475" y="367" width="20" height="20" rx="3" fill="#8cdbd6" stroke="none"/>
+      <path d="m486 371-6 6 6 6m2-10 4 4-4 4" fill="none" stroke="#2f778a" stroke-width="2"/>
+      <circle cx="551" cy="377" r="11" fill="#eac783" stroke="none"/><text x="551" y="381" text-anchor="middle" font-size="12" fill="#fff9ec" stroke="none">B</text>
+      <path d="M513 390h13l3 9-9 7-10-7Z" fill="#b3a0d3" stroke-width="1.5"/>
+    </g>
+    <g class="hotspot studio-cat" data-panel="egg-shell" tabindex="0" role="button" aria-label="摸摸桌边的小猫"><title>房间里的小住客</title>
+      <path d="M700 409q-2-30 26-29 27 2 21-23-4-11-14-9" fill="none" stroke="#303047" stroke-width="12"/>
+      <path d="M700 409q-2-30 26-29 27 2 21-23-4-11-14-9" fill="none" stroke="#c1b3dc" stroke-width="7"/>
+      <path d="M648 411q-11-17 1-38l-3-25 19 12q10-3 18 0l20-13-4 27q16 20 0 37Z" fill="#c1b3dc"/>
+      <path d="m652 356 4 12m39-12-5 12" stroke="#edd6e5" stroke-width="3"/>
+      <path d="m660 383 6 1m17 0 6-1m-15 9 3 2 3-2m-3 2v5m-22-5-10-2m12 7-11 2m45-7 10-2m-11 7 10 2" fill="none" stroke-width="1.6"/>
+      <path d="M659 410v-8m28 8v-8" stroke-width="2"/>
+    </g>
+    <!-- The dumbbell: a small daily-training nudge on the desk. -->
+    <a class="hotspot" href="training.html" aria-label="打开我的健身计划"><title>健身计划 · 每日一练</title>
+      <rect x="122" y="383" width="76" height="35" fill="transparent" stroke="none"/>
+      <g transform="rotate(-4 160 402)">
+        <rect x="139" y="399" width="42" height="5" rx="2.5" fill="#a9b0cd"/>
+        <rect x="133" y="390" width="8" height="23" rx="3" fill="#3b405f"/>
+        <rect x="179" y="390" width="8" height="23" rx="3" fill="#3b405f"/>
+        <rect x="129" y="395" width="5" height="13" rx="2.5" fill="#6b739c"/>
+        <rect x="186" y="395" width="5" height="13" rx="2.5" fill="#6b739c"/>
+        <path d="M183 393v16" stroke="#f2f1fb" stroke-width="1.2" opacity=".7"/>
+      </g>
+    </a>
+    <a class="hotspot" href="tools.html" aria-label="打开实用工具"><title>实用工具</title>
+      <rect x="781" y="343" width="22" height="42" rx="11" fill="#303047"/>
+      <path d="M785 353h14m-14 6h14m-14 6h14" stroke="#b8b4d8" stroke-width="1.5"/>
+      <path d="M775 368v8q1 17 17 17 17 0 17-17v-8m-17 25v17" fill="none"/>
+      <ellipse cx="792" cy="412" rx="19" ry="4" fill="#303047"/>
+    </a>
+    <a class="hotspot" href="mailto:hi@buttonwood.cn" aria-label="给我写邮件"><title>写一封信</title>
+      <rect x="827" y="385" width="49" height="30" rx="2" fill="#fffdf8"/>
+      <path d="m828 386 23 19 24-19m-46 27 16-14m15 0 15 14" fill="none" stroke-width="1.6"/>
+      <circle cx="852" cy="404" r="4" fill="#a5b9e0" stroke-width="1.4"/>
+    </a>
+  </g>
+  <rect width="1000" height="550" fill="url(#vignette)" pointer-events="none"/>
+  <text x="500" y="499" text-anchor="middle" class="scene-footnote">SOME THINGS ARE NOT WHAT THEY SEEM.</text>
+</svg>
+
+      </section>
+      <p class="explore-note">点一点桌上的小物件，看看会发生什么。<span>Explore the room. There is always a little more to find.</span></p>
+      <nav class="mobile-shortcuts" aria-label="工作室快捷入口"><button data-panel="about">认识我</button><button data-panel="projects">项目</button><a href="photoIdea.html">中国足迹 ↗</a><a href="createIdea.html">博客 ↗</a><a href="training.html">健身计划 ↗</a></nav>
+    </main>
+    <footer class="site-footer"><span>© Buttonwood · 保持好奇</span><nav aria-label="快捷链接"><a href="projects.html">项目 ↗</a><a href="createIdea.html">博客 ↗</a><a href="photoIdea.html">足迹 ↗</a><a href="tools.html">工具 ↗</a><a href="training.html">健身 ↗</a></nav></footer>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden><button class="panel-close" id="panel-close" aria-label="关闭面板">×</button><div id="panel-content"></div></aside>
+  <div class="welcome" id="welcome" role="status">Welcome to my world. · Explore the room.</div>
+</body>
+</html>

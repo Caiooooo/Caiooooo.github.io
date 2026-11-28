@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>寻感 - 寻找无穷创作灵感</title>
-    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="shortcut icon" href="img/brand/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/font.css">
     <script src="js/reg.js"></script>
@@ -425,7 +425,7 @@
     <link rel="stylesheet" href="css/neo.css">
     <script src="js/neo.js"></script>
     <script>
-    fetch('neo-leftbox.html').then(r=>r.text()).then(d=>{
+    fetch('partials/neo-leftbox.html').then(r=>r.text()).then(d=>{
         document.getElementById('neo-sidebar').innerHTML = d;
         document.querySelectorAll('.neo-nav li[data-page]').forEach(li=>{
             if(li.dataset.page==='designIdea') li.classList.add('active');

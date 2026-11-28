@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>寻感 - 寻找无穷创作灵感</title>
-    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="shortcut icon" href="img/brand/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/font.css">
     <meta name="google-adsense-account" content="ca-pub-9340624494211701">
@@ -34,42 +34,42 @@
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/zilean" target="_blank" class="neo-card neo-reveal neo-reveal-d1">
-                    <div class="neo-card-icon" style="background-image:url(img/rust.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/rust.svg)"></div>
                     <div class="neo-card-info">
                         <h3>Zilean ⭐12</h3>
                         <p>高性能Tick级别HFT回测引擎，支持订单簿重建与策略模拟 · Rust</p>
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/polymarket-l2-collector" target="_blank" class="neo-card neo-reveal neo-reveal-d1">
-                    <div class="neo-card-icon" style="background-image:url(img/python.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/python.svg)"></div>
                     <div class="neo-card-info">
                         <h3>Polymarket L2 Collector ⭐1</h3>
                         <p>Polymarket高频L2订单簿采集器，WebSocket实时订阅+量化回测 · Python</p>
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/Coloring-for-line-drawings" target="_blank" class="neo-card neo-reveal neo-reveal-d2">
-                    <div class="neo-card-icon" style="background-image:url(img/jupyter.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/jupyter.svg)"></div>
                     <div class="neo-card-info">
                         <h3>线稿自动上色 ⭐3</h3>
                         <p>基于深度学习的线稿自动上色，NY团队合作项目 · ML/CV</p>
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/YOLOv5-BUSI" target="_blank" class="neo-card neo-reveal neo-reveal-d2">
-                    <div class="neo-card-icon" style="background-image:url(img/python.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/python.svg)"></div>
                     <div class="neo-card-info">
                         <h3>YOLOv5-BUSI ⭐2</h3>
                         <p>乳腺超声图像YOLOv5目标检测，含Web推理服务 · Python</p>
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/69Moives" target="_blank" class="neo-card neo-reveal neo-reveal-d3">
-                    <div class="neo-card-icon" style="background-image:url(img/java.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/java.svg)"></div>
                     <div class="neo-card-info">
                         <h3>69Moives ⭐2</h3>
                         <p>Spring Boot电影网站全栈项目，含报表与数据库设计 · Java</p>
                     </div>
                 </a>
                 <a href="https://github.com/Caiooooo/android-beat" target="_blank" class="neo-card neo-reveal neo-reveal-d3">
-                    <div class="neo-card-icon" style="background-image:url(img/android.svg)"></div>
+                    <div class="neo-card-icon" style="background-image:url(img/tech/android.svg)"></div>
                     <div class="neo-card-info">
                         <h3>android-beat ⭐2</h3>
                         <p>Android节拍器，涵盖四大组件、传感器、ContentProvider · Java</p>
@@ -99,7 +99,7 @@
     <script src="js/neo.js"></script>
     <script>
     // Load sidebar
-    fetch('neo-leftbox.html').then(r=>r.text()).then(d=>{
+    fetch('partials/neo-leftbox.html').then(r=>r.text()).then(d=>{
         document.getElementById('neo-sidebar').innerHTML = d;
         const items = document.querySelectorAll('.neo-nav li[data-page]');
         items.forEach(li => { if (li.dataset.page === 'projects') li.classList.add('active'); });

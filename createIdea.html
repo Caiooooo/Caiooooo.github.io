@@ -17,25 +17,25 @@
     <meta id="og-url" property="og:url" content="https://buttonwood.cn/createIdea.html">
     <meta id="og-title" property="og:title" content="寻感 - 寻找无穷创作灵感">
     <meta id="og-description" property="og:description" content="寻感 - 寻找无穷创作灵感，分享技术与游戏经验">
-    <meta property="og:image" content="https://buttonwood.cn/img/logo.png">
+    <meta property="og:image" content="https://buttonwood.cn/img/brand/logo.png">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary">
     <meta id="twitter-url" property="twitter:url" content="https://buttonwood.cn/createIdea.html">
     <meta id="twitter-title" property="twitter:title" content="寻感 - 寻找无穷创作灵感">
     <meta id="twitter-description" property="twitter:description" content="寻感 - 寻找无穷创作灵感，分享技术与游戏经验">
-    <meta property="twitter:image" content="https://buttonwood.cn/img/logo.png">
+    <meta property="twitter:image" content="https://buttonwood.cn/img/brand/logo.png">
     
-    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="shortcut icon" href="img/brand/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/font.css">
-    <link rel="stylesheet" href="css/github-markdown-light.min.css">
+    <link rel="stylesheet" href="css/vendor/github-markdown-light.min.css">
     <link rel="stylesheet" href="css/codestyle.css">
 
 
-    <script src="js/highlight.min.js"></script>
+    <script src="js/vendor/highlight.min.js"></script>
     <script src="js/reg.js"></script>
-    <script src="js/marked.min.js"></script>
+    <script src="js/vendor/marked.min.js"></script>
 
     <script>
         // 动态更新SEO相关元标签
@@ -109,7 +109,7 @@
     <script src="js/router.js"></script>
     <script>
     hljs.highlightAll();
-    fetch('neo-leftbox.html').then(r=>r.text()).then(d=>{
+    fetch('partials/neo-leftbox.html').then(r=>r.text()).then(d=>{
         document.getElementById('neo-sidebar').innerHTML = d;
         document.querySelectorAll('.neo-nav li[data-page]').forEach(li=>{
             if(li.dataset.page==='createIdea') li.classList.add('active');

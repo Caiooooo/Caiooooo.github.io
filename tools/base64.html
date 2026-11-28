@@ -10,7 +10,7 @@
     <meta name="keywords" content="Base64编码,Base64解码,Base64工具,Base64转换">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://buttonwood.cn/tools/base64.html">
-    <link rel="shortcut icon" href="../img/logo.png">
+    <link rel="shortcut icon" href="../img/brand/logo.png">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/font.css">
     <meta name="google-adsense-account" content="ca-pub-9340624494211701">
@@ -108,7 +108,7 @@
                     if (menuButton) menuButton.style.display = 'none';
                 }
             }
-            fetch('../leftbox.html')
+            fetch('../partials/leftbox.html')
                 .then(response => response.text())
                 .then(data => {
                     // 修复路径：将 img/ 替换为 ../img/
@@ -117,7 +117,7 @@
                     // 确保图片路径正确（再次检查）
                     const userImage = document.querySelector(".user-info img");
                     if (userImage && !userImage.src.includes('../img/')) {
-                        userImage.src = "../img/bw.jpg";
+                        userImage.src = "../img/brand/bw.jpg";
                     }
                     // 修复图标背景图片路径
                     setTimeout(() => {

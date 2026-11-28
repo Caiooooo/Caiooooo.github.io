@@ -166,7 +166,7 @@
     // of different video formats to add
     src: [
       {
-        src: 'img/vedio/49dbf46eae15d227fc95a69cee31251e.mp4',
+        src: 'img/video/49dbf46eae15d227fc95a69cee31251e.mp4',
         type: 'video/mp4'
       },
       {

@@ -10,7 +10,7 @@
     <meta name="keywords" content="图片压缩,图片优化,图片压缩工具,在线压缩图片">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://buttonwood.cn/tools/image-compress.html">
-    <link rel="shortcut icon" href="../img/logo.png">
+    <link rel="shortcut icon" href="../img/brand/logo.png">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/font.css">
     <meta name="google-adsense-account" content="ca-pub-9340624494211701">
@@ -211,14 +211,14 @@
                     if (menuButton) menuButton.style.display = 'none';
                 }
             }
-            fetch('../leftbox.html')
+            fetch('../partials/leftbox.html')
                 .then(response => response.text())
                 .then(data => {
                     data = data.replace(/src="img\//g, 'src="../img/');
                     document.getElementById('left-box').innerHTML = data;
                     const userImage = document.querySelector(".user-info img");
                     if (userImage && !userImage.src.includes('../img/')) {
-                        userImage.src = "../img/bw.jpg";
+                        userImage.src = "../img/brand/bw.jpg";
                     }
                     setTimeout(() => {
                         const iconMap = {

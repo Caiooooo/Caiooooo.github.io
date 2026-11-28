@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://buttonwood.cn/tools.html">
     <meta property="og:title" content="实用工具 - EVM私钥生成、时间戳转换等在线工具">
     <meta property="og:description" content="提供EVM私钥生成、时间戳转换、JSON格式化等多种实用在线工具。免费、安全、便捷的开发者工具集合。">
-    <meta property="og:image" content="https://buttonwood.cn/img/logo.png">
+    <meta property="og:image" content="https://buttonwood.cn/img/brand/logo.png">
     <meta property="og:site_name" content="寻声博客">
 
     <!-- Twitter -->
@@ -24,11 +24,11 @@
     <meta property="twitter:url" content="https://buttonwood.cn/tools.html">
     <meta property="twitter:title" content="实用工具 - EVM私钥生成、时间戳转换等在线工具">
     <meta property="twitter:description" content="提供EVM私钥生成、时间戳转换、JSON格式化等多种实用在线工具。免费、安全、便捷的开发者工具集合。">
-    <meta property="twitter:image" content="https://buttonwood.cn/img/logo.png">
+    <meta property="twitter:image" content="https://buttonwood.cn/img/brand/logo.png">
 
     <!-- 网站链接 -->
     <link rel="canonical" href="https://buttonwood.cn/tools.html">
-    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="shortcut icon" href="img/brand/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/font.css">
 
@@ -273,7 +273,7 @@
     <script src="js/neo.js"></script>
     <script src="js/reg.js"></script>
     <script>
-    fetch('neo-leftbox.html').then(r=>r.text()).then(d=>{
+    fetch('partials/neo-leftbox.html').then(r=>r.text()).then(d=>{
         document.getElementById('neo-sidebar').innerHTML = d;
         document.querySelectorAll('.neo-nav li[data-page]').forEach(li=>{
             if(li.dataset.page==='tools') li.classList.add('active');

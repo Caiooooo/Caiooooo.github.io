@@ -18,6 +18,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   position: fixed; inset: 0 auto 0 0; z-index: 12; width: var(--sidebar-width);
   display: flex; flex-direction: column; padding: 32px 18px 0;
   color: #edeaf6; background: var(--navy); border-right: 1px solid #ffffff0c;
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .sidebar-brand { display: flex; align-items: center; gap: 13px; padding: 0 9px 39px; }
 .brand-symbol { font: italic 40px Georgia, serif; color: #e6bfd5; }

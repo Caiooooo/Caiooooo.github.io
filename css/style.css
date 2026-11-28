@@ -71,7 +71,7 @@ a {
 }
 
 #username {
-    background-image: url(../img/user.JPG);
+    background-image: url(../img/icon/user.jpg);
     background-repeat: no-repeat;
     height: 35px;
     background-position-x: 3px;
@@ -87,7 +87,7 @@ a {
     border: 1px solid #ccc;
     outline: none;
     /* border-color: gainsboro; */
-    background-image: url(../img/password.JPG);
+    background-image: url(../img/icon/password.jpg);
     height: 35px;
     background-repeat: no-repeat;
     padding-left: 30px;
@@ -103,7 +103,7 @@ a {
 
 
 .log {
-    background-image: url(../img/pexels-w-w-889839.jpg);
+    background-image: url(../img/bg/login-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -112,12 +112,12 @@ a {
 
 @font-face {
     font-family: fa;
-    src: url(../resources/rabbit.ttf);
+    src: url(../fonts/rabbit.ttf);
 }
 
 @font-face {
     font-family: myfont;
-    src: url(../resources/STXINWEI.TTF);
+    src: url(../fonts/STXINWEI.TTF);
 }
 
 #logoFont {
@@ -134,7 +134,7 @@ a {
     height: 100vh;
     overflow: hidden;
 
-    background: url(../img/pexels-steve-johnson-1174000.jpg) no-repeat;
+    background: url(../img/bg/home-paper.jpg) no-repeat;
     background-size: 1920px 100vh;
 }
 
@@ -438,7 +438,7 @@ a {
     width: 100%;
     height: 100%;
 
-    background: url('./img/pexels-miriam-espacio-365633.jpg') no-repeat;
+    background: url('../img/bg/video-cover.jpg') no-repeat;
     background-size: cover;
     background-position: center;
 }

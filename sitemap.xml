@@ -3,9 +3,24 @@
   <!-- 主页 -->
   <url>
     <loc>https://buttonwood.cn/</loc>
-    <lastmod>2025-05-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- 数字工作室（可切换的子项目） -->
+  <url>
+    <loc>https://buttonwood.cn/room.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://buttonwood.cn/world.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   
   <!-- 设计网站 -->
