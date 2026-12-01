@@ -144,19 +144,18 @@ body.neo { background: var(--bg-deep); color: var(--text); margin: 0; overflow-x
 .neo-article {
   max-width: 800px; margin: 0 auto; padding: 40px 30px 80px;
   position: relative; z-index: 2;
-}
-.neo-article .markdown-body {
-  background: transparent !important; color: var(--text);
+  width: auto; height: auto; display: block;
+  background: transparent; color: var(--text);
   font-size: 15px; line-height: 1.8;
 }
-.neo-article .markdown-body h1,
-.neo-article .markdown-body h2,
-.neo-article .markdown-body h3 { color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
-.neo-article .markdown-body code { background: rgba(255,255,255,0.06); color: var(--cyan); }
-.neo-article .markdown-body pre { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); }
-.neo-article .markdown-body a { color: var(--cyan); }
-.neo-article .markdown-body table { background: rgba(255,255,255,0.02); }
-.neo-article .markdown-body th, .neo-article .markdown-body td { border-color: rgba(255,255,255,0.08); }
+.neo-article h1,
+.neo-article h2,
+.neo-article h3 { color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
+.neo-article code { background: rgba(255,255,255,0.06); color: var(--cyan); }
+.neo-article pre { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); }
+.neo-article a { color: var(--cyan); }
+.neo-article table { background: rgba(255,255,255,0.02); }
+.neo-article th, .neo-article td { border-color: rgba(255,255,255,0.08); }
 .neo-back-btn {
   display: inline-flex; align-items: center; gap: 6px; color: var(--text-dim);
   text-decoration: none; font-size: 13px; margin-bottom: 24px; transition: color 0.3s;

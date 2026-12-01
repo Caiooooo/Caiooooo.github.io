@@ -1,9 +1,12 @@
 // 获取 URL 中的 title 参数
 const urlParams = new URLSearchParams(window.location.search);
 let title = urlParams.get('title');
+const articleTitles = window.blogArticleTitles = {
+    'roxytype-rust-desktop-pet': '看不见候选条的输入法：用 Rust 写一只会打字的洛琪希桌宠'
+};
 
 if (title) {
-    document.title = title + ' - 寻感博客';
+    document.title = (articleTitles[title] || title) + ' - 寻感博客';
     file_path = './blog/' + title + '.md';
     // 使用 fetch 获取文件内容
     fetch(file_path)
@@ -24,7 +27,19 @@ if (title) {
             const textarea = document.getElementById('$t');
             textarea.value = data;
             // 更新 markdown 显示
-            document.getElementById('$m').innerHTML = marked.parse(textarea.value);
+            const markdown = document.getElementById('$m');
+            markdown.innerHTML = marked.parse(textarea.value);
+            markdown.style.display = 'block';
+            document.getElementById('blogHeader').style.display = 'none';
+
+            const back = document.createElement('a');
+            back.href = 'createIdea.html';
+            back.className = 'neo-back-btn';
+            back.textContent = '← 返回博客列表';
+            back.style.cssText = 'display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:13px;margin-bottom:24px;transition:color .3s;position:relative;z-index:2;';
+            back.onmouseenter = () => back.style.color = 'var(--cyan)';
+            back.onmouseleave = () => back.style.color = 'var(--text-dim)';
+            markdown.insertBefore(back, markdown.firstChild);
             hljs.highlightAll();
         })
         .catch(error => {
@@ -55,7 +70,9 @@ if (title) {
 
                 // 图片
                 let blogImgDiv = document.createElement('div');
-                blogImgDiv.style.backgroundImage = "url(img/icon/书本.png)";
+                blogImgDiv.style.backgroundImage = articleName === 'roxytype-rust-desktop-pet'
+                    ? "url(blog/img/roxy.png)"
+                    : "url(img/icon/书本.png)";
                 blogImgDiv.style.width = "32px";
                 blogImgDiv.style.height = "32px";
                 blogImgDiv.classList.add('bg-img');
@@ -69,7 +86,7 @@ if (title) {
                 cardMainDiv.style.height = "100%";
 
                 let cardNameDiv = document.createElement('div');
-                let titleall = articleName;
+                let titleall = articleTitles[articleName] || articleName;
                 if (titleall.length > 15) {
                     cardNameDiv.style.marginTop = "-5px"
                 }

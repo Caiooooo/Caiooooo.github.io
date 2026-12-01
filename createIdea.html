@@ -45,17 +45,18 @@
             
             if (title) {
                 const decodedTitle = decodeURIComponent(title);
+                const displayTitle = window.blogArticleTitles?.[decodedTitle] || decodedTitle;
                 
                 // 更新页面标题
-                document.title = decodedTitle + ' - 寻感博客';
+                document.title = displayTitle + ' - 寻感博客';
                 
                 // 更新meta description
                 const metaDesc = document.getElementById('meta-description');
-                metaDesc.content = '寻感博客 - ' + decodedTitle + '，提供详细解决方案和技术指导';
+                metaDesc.content = '寻感博客 - ' + displayTitle + '，提供详细解决方案和技术指导';
                 
                 // 更新meta keywords
                 const metaKeywords = document.getElementById('meta-keywords');
-                const keywordsFromTitle = decodedTitle.replace(/[\[\]]/g, '').split(/[,，\s]/);
+                const keywordsFromTitle = displayTitle.replace(/[\[\]]/g, '').split(/[,，\s]/);
                 const filteredKeywords = keywordsFromTitle.filter(k => k.length > 1);
                 metaKeywords.content = filteredKeywords.join(',') + ',教程,解决方案,博客,技术分享';
                 
@@ -65,13 +66,13 @@
                 
                 // 更新Open Graph标签
                 document.getElementById('og-url').content = 'https://buttonwood.cn/createIdea.html?title=' + encodeURIComponent(title);
-                document.getElementById('og-title').content = decodedTitle + ' - 寻感博客';
-                document.getElementById('og-description').content = '寻感博客 - ' + decodedTitle + '，提供详细解决方案和技术指导';
+                document.getElementById('og-title').content = displayTitle + ' - 寻感博客';
+                document.getElementById('og-description').content = '寻感博客 - ' + displayTitle + '，提供详细解决方案和技术指导';
                 
                 // 更新Twitter标签
                 document.getElementById('twitter-url').content = 'https://buttonwood.cn/createIdea.html?title=' + encodeURIComponent(title);
-                document.getElementById('twitter-title').content = decodedTitle + ' - 寻感博客';
-                document.getElementById('twitter-description').content = '寻感博客 - ' + decodedTitle + '，提供详细解决方案和技术指导';
+                document.getElementById('twitter-title').content = displayTitle + ' - 寻感博客';
+                document.getElementById('twitter-description').content = '寻感博客 - ' + displayTitle + '，提供详细解决方案和技术指导';
             }
         });
     </script>
@@ -132,23 +133,6 @@
         });
         setTimeout(()=>document.querySelectorAll('#blogCards .neo-card').forEach(el=>el.classList.add('visible')),300);
     },400);
-    // When viewing an article, style the markdown area and add back button
-    setTimeout(()=>{
-        const md=document.getElementById('$m');
-        if(md && md.style.display!=='none' && md.innerHTML.trim()){
-            md.style.display='block';
-            document.getElementById('blogHeader').style.display='none';
-            document.getElementById('blogCards').style.display='none';
-            // Add back link
-            const back=document.createElement('a');
-            back.href='createIdea.html';back.className='neo-back-btn';
-            back.innerHTML='← 返回博客列表';
-            back.style.cssText='display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:13px;margin-bottom:24px;transition:color .3s;position:relative;z-index:2;';
-            back.onmouseenter=()=>back.style.color='var(--cyan)';
-            back.onmouseleave=()=>back.style.color='var(--text-dim)';
-            md.insertBefore(back,md.firstChild);
-        }
-    },600);
     </script>
 </body>
 </html>
