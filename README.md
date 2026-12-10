@@ -48,28 +48,25 @@
 │   ├── neo.js / reg.js / router.js
 │   ├── blog.js             # 博客列表与 markdown 渲染
 │   ├── china-map.js / mapData.js
-│   ├── chat.js / videoRoom.js
 │   ├── opening.js          # 首页开场动画外壳（播放策略 / 跳过 / 淡出为背景）
 │   ├── mapData/            # 足迹地图用户数据（bw.json / st.json）
-│   └── vendor/             # 第三方库（echarts、socket.io、marked、highlight、china 地图、bideo）
+│   └── vendor/             # 第三方库（echarts、marked、highlight、china 地图）
 │
 ├── img/
 │   ├── brand/              # logo.png、默认头像 bw.jpg
-│   ├── bg/                 # 背景图（首页底纹 / 登录页 / 视频封面）
+│   ├── bg/                 # 背景图（首页底纹 home-paper.jpg）
 │   ├── tech/               # 技术栈图标（rust、python、java、android、jupyter）
 │   ├── photos/             # 个人照片、项目截图（如 pnl.png / pnl-curve.png 实盘曲线）
 │   ├── icon/               # 侧边栏图标、表单输入图标、webicon/ 网站图标
 │   ├── userAvatar/         # 用户头像（按用户名动态加载）
 │   ├── video/              # 视频与动图
-│   ├── opening/            # 开场动画参考素材（分镜图 / 关键帧，未直接使用，动画本体在 splash/）
-│   └── _archive/           # 已停用的历史素材（icon/、icon-webicon/ 等，未被引用）
+│   └── opening/            # 开场动画静态资源（roxy-ambient.webp 站点背景）
 │
-├── fonts/                  # 字体原文件（font-spider 产物在 .font-spider/）
+├── fonts/                  # 字体文件（rabbit.ttf / STXINWEI.TTF）
 ├── splash/                 # 开场动画本体（开源项目 Roxy-Antigravity-Boot-Animation，GPLv3，见 NOTICE.md）
 │                           # 播放结束后首页保留 42% 的 Roxy 静态背景（img/opening/roxy-ambient.webp）
 ├── blog/                   # 博文 markdown + 图片 + blogs.json
 ├── docs/                   # 项目文档（TODO、作业记录）
-├── server/                 # Node 服务：登录、聊天、音视频房间、日志
 ├── tools/                  # 独立小工具页面（2048、哈希、Base64…）
 │
 ├── CNAME / ads.txt / robots.txt / sitemap.xml   # 部署与 SEO 配置（需留在根目录）
@@ -82,7 +79,6 @@
 - **图片按用途分目录**：`brand/`（标识）、`bg/`（背景）、`tech/`（技术栈图标）、`photos/`（照片）、`illustration/`（插画）、`icon/`（图标）。新增图片请归入对应目录，不要直接放在 `img/` 根下。
 - **侧边栏片段**放 `partials/`，页面通过 `fetch('partials/xxx.html')` 注入，片段内的相对路径以「使用它的页面」为基准。
 - **页面 HTML 保留在根目录**：线上地址已被收录，移动目录会改变 URL。
-- **不再使用的素材**移入 `img/_archive/`，不直接删除。
 - 含中文路径的 CSS 需在首行声明 `@charset "UTF-8";`，否则浏览器编码解析不一致会导致图标 404。
 
 ## 本地预览
@@ -94,9 +90,8 @@ python3 -m http.server 8765
 
 ## 开始搭建
 
-1. 下载 Node.js 及相关依赖，使用 `node server/server.js` 启动服务器。
-2. 若要使用音视频通话功能，还需下载 coturn 并在 3874 端口启动 STUN/TURN 服务。
-3. 若要使用 JupyterLab，还需要在 `localhost:8888` 启动 JupyterLab。
+1. 纯静态站点，无需后端；直接部署仓库根目录即可。
+2. 若要使用 JupyterLab，需要在 `localhost:8888` 启动 JupyterLab。
 
 ## 发布博文
 

@@ -56,38 +56,6 @@
     <priority>0.7</priority>
   </url>
   
-  <!-- 登录页 -->
-  <url>
-    <loc>https://buttonwood.cn/server/log.html</loc>
-    <lastmod>2025-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <!-- 注册页 -->
-  <url>
-    <loc>https://buttonwood.cn/server/login.html</loc>
-    <lastmod>2025-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <!-- 聊天页面 -->
-  <url>
-    <loc>https://buttonwood.cn/server/chat.html</loc>
-    <lastmod>2025-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <!-- 视频房间 -->
-  <url>
-    <loc>https://buttonwood.cn/server/videoRoom.html</loc>
-    <lastmod>2025-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
   <!-- 博客索引页 -->
   <url>
     <loc>https://buttonwood.cn/blog/</loc>

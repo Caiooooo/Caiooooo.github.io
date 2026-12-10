@@ -1,65 +1,5 @@
 "use strict"
-let socket = null;
-var usrName;
 
-function reg() {
-    var username = document.getElementById("username").value.trim();
-    var pwd = document.getElementById("password").value.trim();
-    var repwd = document.getElementById("repassword").value.trim();
-    if (username == "") {
-        alert("用户名不能为空！");
-        return false;
-    }
-    if (pwd == "" || repwd == "") {
-        alert("密码不能为空！");
-        return false;
-    }
-    if (pwd != repwd) {
-        alert("两次输入不一致！");
-        return false;
-    }
-    socket.emit("regist", username, pwd);
-}
-
-function login() {
-
-    //检验输入是否正确
-    var username = "";
-    var pwd = "";
-
-    // 检查是否是可用用户模式
-    var loginMode = document.getElementById("loginMode");
-    if (loginMode && loginMode.value === "available") {
-        // 从下拉框获取用户名
-        var availableUser = document.getElementById("availableUser");
-        if (availableUser) {
-            username = availableUser.value.trim();
-        }
-        // 可用用户模式不需要密码，使用空密码
-        pwd = "";
-    } else {
-        // 手动输入模式
-        username = document.getElementById("username").value.trim();
-        pwd = document.getElementById("password").value.trim();
-    }
-
-    // 可用用户模式下只需要用户名，手动输入模式需要用户名和密码
-    if (username == "") {
-        alert("请输入用户名！");
-        return false;
-    }
-
-    if (loginMode && loginMode.value !== "available" && pwd == "") {
-        alert("请输入密码！");
-        return false;
-    }
-
-    //发送登陆的用户名和密码到服务器
-    console.log("Connected to server with ID:", socket.id);
-    socket.emit("login", username, pwd);
-
-
-}
 function loaduser() {
     // 收起侧边栏
     var handler = document.querySelector('.handler');
@@ -95,11 +35,6 @@ function loaduser() {
         userPhotoElem.src = '/img/userAvatar/' + userName + '.jpg';
     }
 }
-//aborted
-function chk() {
-
-}
-
 // 根据当前页面路径获取正确的前缀
 function getPathPrefix() {
     var path = window.location.pathname;
@@ -114,12 +49,6 @@ function getUserNameParam() {
 }
 
 // jumpJs
-function jumpToChat() {
-    window.location.href = getPathPrefix() + "server/chat.html" + getUserNameParam();
-}
-function jumpToLog() {
-    window.location.href = getPathPrefix() + "server/log.html" + getUserNameParam();
-}
 function jumpToHo() {
     window.location.href = getPathPrefix() + "index.html" + getUserNameParam();
 }

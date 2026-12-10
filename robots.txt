@@ -13,8 +13,6 @@ Disallow: /node_modules/
 Disallow: /package*.json
 Disallow: /.gitignore
 Disallow: /generate-seo.js
-Disallow: /startCoturn.sh
-Disallow: /startServerJs.sh
 
 # 允许重要的静态资源
 Allow: /css/
